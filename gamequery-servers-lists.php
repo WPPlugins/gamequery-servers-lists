@@ -3,7 +3,7 @@
  * Plugin Name: GameQuery Server Lists
  * Plugin URI: https://gamequery.dev
  * Description: Build reusable GameQuery-powered server lists and embed them with shortcodes.
- * Version: 0.1.6
+ * Version: 0.1.7
  * Author: pbdaemon
  * Author URI: https://profiles.wordpress.org/pbdaemon/
  * Requires at least: 6.0
@@ -20,7 +20,7 @@ if (!defined('ABSPATH')) {
 define('WPGS_PLUGIN_FILE', __FILE__);
 define('WPGS_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('WPGS_PLUGIN_URL', plugin_dir_url(__FILE__));
-define('WPGS_VERSION', '0.1.6');
+define('WPGS_VERSION', '0.1.7');
 
 require_once WPGS_PLUGIN_DIR . 'includes/class-wpgs-settings.php';
 require_once WPGS_PLUGIN_DIR . 'includes/class-wpgs-api-client.php';
@@ -73,11 +73,6 @@ final class WPGS_Plugin {
      */
     private $admin;
 
-    /**
-     * @var WPGS_Widget
-     */
-    private $widget;
-
     private function __construct() {
         $this->api_client = new WPGS_API_Client();
         $this->renderer = new WPGS_Renderer($this->api_client);
@@ -86,7 +81,6 @@ final class WPGS_Plugin {
         $this->cron = new WPGS_Cron($this->api_client);
         $this->shortcodes = new WPGS_Shortcodes($this->renderer);
         $this->admin = new WPGS_Admin();
-        $this->widget = new WPGS_Widget();
 
         $this->register_hooks();
     }
@@ -108,7 +102,8 @@ final class WPGS_Plugin {
         $this->cron->register();
         $this->shortcodes->register();
         $this->admin->register();
-        $this->widget->register();
+        // Registered by class name on widgets_init: constructing the widget earlier loads translations too early (WP 6.7+).
+        add_action('widgets_init', array('WPGS_Widget', 'register_widget_class'));
 
         add_action('wp_enqueue_scripts', array($this, 'enqueue_frontend_assets'));
     }

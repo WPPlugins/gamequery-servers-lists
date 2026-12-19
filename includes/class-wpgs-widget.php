@@ -16,11 +16,7 @@ class WPGS_Widget extends WP_Widget {
         );
     }
 
-    public function register() {
-        add_action('widgets_init', array($this, 'register_widget'));
-    }
-
-    public function register_widget() {
+    public static function register_widget_class() {
         register_widget(__CLASS__);
     }
 

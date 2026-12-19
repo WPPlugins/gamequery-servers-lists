@@ -1,9 +1,9 @@
 === GameQuery Server Lists ===
 Contributors: pbdaemon
 Requires at least: 6.0
-Tested up to: 6.9
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.6
+Stable tag: 0.1.7
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,7 +53,23 @@ This plugin connects to GameQuery services for account connection, server data f
 3. In `WPGS -> Settings`, connect your account with the one-click GameQuery popup (or use manual credentials).
 4. Create lists in `WPGS -> Lists`.
 
+== Screenshots ==
+
+1. A server list on the front end, with live player counts, map and online status.
+2. Card and format templates: the same list shown as grid cards and as a dark card theme.
+3. Choose from 19 templates, with a live preview while you edit a list.
+4. Add servers by game: pick the game from the searchable catalog and paste `IP:PORT` addresses.
+5. All lists in one place, with their shortcodes, server counts, views and clicks.
+6. Stats: views, unique views, clicks and click-through rate for every list.
+7. Settings: connect your GameQuery account in one click and see your estimated API usage.
+8. The "GameQuery Servers" widget in a widget area, using the dark sidebar format.
+
 == Changelog ==
+
+= 0.1.7 =
+* Tested with WordPress 7.2.
+* Fix: the "GameQuery Servers" widget no longer loads translations before `init`, which raised a "translation loading was triggered too early" notice on WordPress 6.7 and later.
+* Add plugin icon, banner and new screenshots for the plugin directory.
 
 = 0.1.6 =
 * Security: stop pre-filling the API token field in Settings; the stored value is no longer echoed into the HTML. A "(saved)" indicator and optional "Clear saved token" checkbox replace the old behavior.
